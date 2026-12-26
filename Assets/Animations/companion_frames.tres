@@ -1,0 +1,563 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_idle_pupils.png" id="idle_pupils"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_talk.png" id="talk"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_hobby_reading.png" id="hobby_reading"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_hobby_drawing.png" id="hobby_drawing"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_dragged.png" id="dragged"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/companion_petted.png" id="petted"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("idle")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("idle")
+region = Rect2(1600, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_6"]
+atlas = ExtResource("idle")
+region = Rect2(0, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_7"]
+atlas = ExtResource("idle")
+region = Rect2(320, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_8"]
+atlas = ExtResource("idle")
+region = Rect2(640, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_9"]
+atlas = ExtResource("idle")
+region = Rect2(960, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_0"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_1"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_2"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_3"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_4"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_5"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(1600, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_6"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(0, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_7"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(320, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_8"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(640, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="idle_pupils_9"]
+atlas = ExtResource("idle_pupils")
+region = Rect2(960, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="talk_0"]
+atlas = ExtResource("talk")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="talk_1"]
+atlas = ExtResource("talk")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="talk_2"]
+atlas = ExtResource("talk")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="talk_3"]
+atlas = ExtResource("talk")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="talk_4"]
+atlas = ExtResource("talk")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="talk_5"]
+atlas = ExtResource("talk")
+region = Rect2(1600, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_0"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_1"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_2"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_3"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_4"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_5"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(0, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_6"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(320, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_7"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(640, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_8"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(960, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_reading_9"]
+atlas = ExtResource("hobby_reading")
+region = Rect2(1280, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_0"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_1"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_2"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_3"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_4"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_5"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(0, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_6"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(320, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_7"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(640, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_8"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(960, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="hobby_drawing_9"]
+atlas = ExtResource("hobby_drawing")
+region = Rect2(1280, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_0"]
+atlas = ExtResource("dragged")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_1"]
+atlas = ExtResource("dragged")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_2"]
+atlas = ExtResource("dragged")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_3"]
+atlas = ExtResource("dragged")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_4"]
+atlas = ExtResource("dragged")
+region = Rect2(0, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_5"]
+atlas = ExtResource("dragged")
+region = Rect2(320, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_6"]
+atlas = ExtResource("dragged")
+region = Rect2(640, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="dragged_7"]
+atlas = ExtResource("dragged")
+region = Rect2(960, 320, 320, 320)
+
+[sub_resource type="AtlasTexture" id="petted_0"]
+atlas = ExtResource("petted")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="petted_1"]
+atlas = ExtResource("petted")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="petted_2"]
+atlas = ExtResource("petted")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="petted_3"]
+atlas = ExtResource("petted")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="petted_4"]
+atlas = ExtResource("petted")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="petted_5"]
+atlas = ExtResource("petted")
+region = Rect2(1600, 0, 320, 320)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("petted_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("petted_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("petted_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("petted_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("petted_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("petted_5")
+}],
+"loop": true,
+"name": &"petted",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dragged_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("dragged_7")
+}],
+"loop": true,
+"name": &"dragged",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_7")
+}, {
+"duration": 0.6,
+"texture": SubResource("idle_8")
+}, {
+"duration": 0.8,
+"texture": SubResource("idle_9")
+}, {
+"duration": 0.6,
+"texture": SubResource("idle_8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_pupils_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_pupils_7")
+}, {
+"duration": 0.6,
+"texture": SubResource("idle_pupils_8")
+}, {
+"duration": 0.8,
+"texture": SubResource("idle_pupils_9")
+}, {
+"duration": 0.6,
+"texture": SubResource("idle_pupils_8")
+}],
+"loop": true,
+"name": &"idle_pupils",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("talk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("talk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("talk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("talk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("talk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("talk_5")
+}],
+"loop": true,
+"name": &"talk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.4,
+"texture": SubResource("hobby_reading_0")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_1")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_2")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_3")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_4")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_5")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_0")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_1")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_2")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_3")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_4")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("hobby_reading_9")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_0")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_1")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_2")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_3")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_4")
+}, {
+"duration": 1.4,
+"texture": SubResource("hobby_reading_5")
+}, {
+"duration": 0.7,
+"texture": SubResource("hobby_reading_6")
+}, {
+"duration": 0.7,
+"texture": SubResource("hobby_reading_7")
+}, {
+"duration": 0.7,
+"texture": SubResource("hobby_reading_8")
+}],
+"loop": true,
+"name": &"hobby_reading",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_0")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_1")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_2")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_3")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_4")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_5")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_6")
+}, {
+"duration": 1.2,
+"texture": SubResource("hobby_drawing_7")
+}, {
+"duration": 2.0,
+"texture": SubResource("hobby_drawing_8")
+}, {
+"duration": 2.0,
+"texture": SubResource("hobby_drawing_9")
+}, {
+"duration": 2.0,
+"texture": SubResource("hobby_drawing_8")
+}, {
+"duration": 2.0,
+"texture": SubResource("hobby_drawing_9")
+}],
+"loop": true,
+"name": &"hobby_drawing",
+"speed": 5.0
+}]

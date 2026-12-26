@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Contents/Companions/CompanionOptions.cs" id="1_options"]
+
+[node name="CompanionOptions" type="Window" node_paths=PackedStringArray("SizeChoice", "FloatAboveSwitch", "LongIdleMinutesInput", "StartingCornerButton", "DoneButton")]
+title = "Companion options"
+initial_position = 4
+size = Vector2i(320, 234)
+visible = false
+wrap_controls = true
+unresizable = true
+transient = true
+script = ExtResource("1_options")
+SizeChoice = NodePath("Background/Margin/Rows/SizeRow/SizeChoice")
+FloatAboveSwitch = NodePath("Background/Margin/Rows/FloatAboveSwitch")
+LongIdleMinutesInput = NodePath("Background/Margin/Rows/LongIdleRow/LongIdleMinutesInput")
+StartingCornerButton = NodePath("Background/Margin/Rows/StartingCornerButton")
+DoneButton = NodePath("Background/Margin/Rows/DoneButton")
+
+[node name="Background" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Background"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Rows" type="VBoxContainer" parent="Background/Margin"]
+custom_minimum_size = Vector2(288, 0)
+theme_override_constants/separation = 12
+
+[node name="SizeRow" type="HBoxContainer" parent="Background/Margin/Rows"]
+
+[node name="SizeLabel" type="Label" parent="Background/Margin/Rows/SizeRow"]
+size_flags_horizontal = 3
+text = "Size"
+
+[node name="SizeChoice" type="OptionButton" parent="Background/Margin/Rows/SizeRow"]
+custom_minimum_size = Vector2(96, 0)
+
+[node name="FloatAboveSwitch" type="CheckButton" parent="Background/Margin/Rows"]
+text = "Float above other windows"
+
+[node name="LongIdleRow" type="HBoxContainer" parent="Background/Margin/Rows"]
+
+[node name="LongIdleLabel" type="Label" parent="Background/Margin/Rows/LongIdleRow"]
+size_flags_horizontal = 3
+text = "Speaks up when idle
+(0 = never)"
+
+[node name="LongIdleMinutesInput" type="SpinBox" parent="Background/Margin/Rows/LongIdleRow"]
+custom_minimum_size = Vector2(112, 0)
+size_flags_vertical = 4
+max_value = 240.0
+rounded = true
+suffix = "min"
+
+[node name="StartingCornerButton" type="Button" parent="Background/Margin/Rows"]
+text = "Move to starting corner"
+
+[node name="DoneButton" type="Button" parent="Background/Margin/Rows"]
+text = "Done"

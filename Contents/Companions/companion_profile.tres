@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CompanionProfile" format=3]
+
+[ext_resource type="Script" path="res://Contents/Companions/CompanionProfile.cs" id="1_profile"]
+[ext_resource type="Script" path="res://Contents/Companions/CompanionHobby.cs" id="2_hobby"]
+[ext_resource type="SpriteFrames" path="res://Assets/Animations/companion_frames.tres" id="3_frames"]
+
+[sub_resource type="Resource" id="hobby_reading"]
+script = ExtResource("2_hobby")
+Name = "Reading"
+Animation = &"hobby_reading"
+StartLines = PackedStringArray("I left off at a good part.", "Time for a few pages.")
+ClickedLines = PackedStringArray("One more page...", "This chapter is getting good.")
+
+[sub_resource type="Resource" id="hobby_drawing"]
+script = ExtResource("2_hobby")
+Name = "Drawing"
+Animation = &"hobby_drawing"
+StartLines = PackedStringArray("I feel like drawing something.", "A blank page. Nice.")
+ClickedLines = PackedStringArray("It's a wave. Or a mountain.", "Not finished yet, but I like it.")
+
+[resource]
+script = ExtResource("1_profile")
+Frames = ExtResource("3_frames")
+HeightOnScreen = 320
+HeadArea = Rect2(50, 0, 220, 125)
+Hobbies = Array[ExtResource("2_hobby")]([SubResource("hobby_reading"), SubResource("hobby_drawing")])
+IdleStartLines = PackedStringArray("A little break is fine too.", "I'll just stand here for a while.")
+ClickedLines = PackedStringArray("Hm? I'm here.", "Hello!", "Yes?")
+PettedLines = PackedStringArray("That's nice.", "Careful with the leaf!", "Hehe.")
+DraggedLines = PackedStringArray("Whoa, where are we going?", "I can see everything from up here!", "Mind the leaf, please.")
+LongIdleLines = PackedStringArray("I think I'll pick something to do soon.", "It's quiet today.")

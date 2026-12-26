@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Contents/Companions/SpeechBubble.cs" id="1_bubble"]
+
+[sub_resource type="StyleBoxFlat" id="bubble_style"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 0.99, 0.96, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.29, 0.23, 0.27, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="SpeechBubble" type="Window" node_paths=PackedStringArray("Background", "Text")]
+transparent_bg = true
+title = "Companion speech"
+initial_position = 0
+size = Vector2i(200, 60)
+visible = false
+transient = true
+unresizable = true
+borderless = true
+transparent = true
+unfocusable = true
+script = ExtResource("1_bubble")
+Background = NodePath("Background")
+Text = NodePath("Background/Text")
+
+[node name="Background" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("bubble_style")
+
+[node name="Text" type="Label" parent="Background"]
+theme_override_colors/font_color = Color(0.29, 0.23, 0.27, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
