@@ -1,23 +1,24 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CompanionApp.Common.Utilities;
 using Godot;
 
 namespace CompanionApp.Contents.Companions;
 
 /// <summary>
-/// Decides what the companion does and when it talks.
+/// Decides what the companion does and what it says.
 /// It is either idle or doing one hobby. Talking, being petted and being dragged are short breaks from that.
 /// </summary>
 public partial class CompanionBehavior : Node
 {
-	private const float SecondsPerMinute = 60f;
-
 	private readonly RandomPicker _linePicker = new();
+	private readonly Timer _finishTimer = new();
 
-	private CompanionProfile _profile = new();
-	private Timer _longIdleTimer = new();
-	private int _longIdleMinutes;
+	private CompanionProfile _profile = null!;
+	private CompanionModes _modes = null!;
+	private StringName _speechAnimation = "";
+	private int? _hobbyIndex;
 	private bool _isDragged;
 	private bool _isPetted;
 
@@ -33,58 +34,100 @@ public partial class CompanionBehavior : Node
 	[Export]
 	public DesktopWindow DesktopWindow { get; set; } = null!;
 
-	/// <summary>How long the companion must be left idle before it speaks up. 0 turns this off.</summary>
-	public int LongIdleMinutes
-	{
-		get => _longIdleMinutes;
-		set
-		{
-			_longIdleMinutes = value;
-			RestartLongIdleTimer();
-		}
-	}
+	[Export]
+	public CompanionSchedule Schedule { get; set; } = null!;
 
-	/// <summary>The hobby the companion is doing, or null when it is idle.</summary>
-	private CompanionHobby? CurrentHobby { get; set; }
+	/// <summary>How long the companion needs to finish when the user is done. The time is random within this range.</summary>
+	public FinishDelay FinishDelay { get; set; } = FinishDelay.None;
+
+	private CompanionHobby? CurrentHobby => _hobbyIndex is int index ? _profile.Hobbies[index] : null;
+
+	/// <summary>True between the user saying they are done and the companion being done too.</summary>
+	private bool IsFinishing => !_finishTimer.IsStopped();
 
 	public override void _Ready()
 	{
 		SceneLinks.Require(this, View, nameof(View));
 		SceneLinks.Require(this, SpeechBubble, nameof(SpeechBubble));
 		SceneLinks.Require(this, DesktopWindow, nameof(DesktopWindow));
+		SceneLinks.Require(this, Schedule, nameof(Schedule));
 
-		_longIdleTimer.OneShot = true;
-		_longIdleTimer.Timeout += OnIdleForLong;
-		AddChild(_longIdleTimer);
+		_finishTimer.OneShot = true;
+		_finishTimer.Timeout += OnFinished;
+		AddChild(_finishTimer);
 
-		SpeechBubble.Finished += OnFinishedTalking;
+		SpeechBubble.Finished += UpdateAnimation;
+		Schedule.LongIdleReached += () => Say(_profile.LongIdleLines);
+		Schedule.HobbyStartDue += ChooseHobby;
+		Schedule.HobbyEndDue += StartIdle;
+		Schedule.CommentDue += MakeComment;
 	}
 
 	/// <summary>Starts out idle and quiet.</summary>
-	public void Begin(CompanionProfile profile)
+	public void Begin(CompanionProfile profile, CompanionModes modes)
 	{
 		_profile = profile;
-		CurrentHobby = null;
+		_modes = modes;
+		_modes.Changed += ApplyChangedModes;
 
-		UpdateAnimation();
-		RestartLongIdleTimer();
-		ActivityChanged?.Invoke(null);
+		SwitchTo(null);
 	}
 
 	public void StartIdle()
 	{
-		SwitchTo(null, null, _profile.IdleStartLines);
+		if (_hobbyIndex != null)
+		{
+			SwitchTo(null);
+			Say(_profile.IdleStartLines);
+		}
 	}
 
 	/// <param name="index">The hobby's position in the profile.</param>
 	public void StartHobby(int index)
 	{
-		CompanionHobby hobby = _profile.Hobbies[index];
-		SwitchTo(hobby, index, hobby.StartLines);
+		if (_hobbyIndex != index)
+		{
+			SwitchTo(index);
+			Say(_profile.Hobbies[index].StartLines);
+		}
+	}
+
+	/// <summary>
+	/// Starts a random hobby, but only one whose mode allows the companion to choose.
+	/// If it is already busy, it chooses something else.
+	/// </summary>
+	public void ChooseHobby()
+	{
+		int[] choices = _modes.GetHobbiesToChooseFrom().Where(index => index != _hobbyIndex).ToArray();
+
+		if (choices.Length > 0)
+		{
+			StartHobby(choices[GD.RandRange(0, choices.Length - 1)]);
+		}
+	}
+
+	/// <summary>Call this when the user says they are done. The companion finishes too, after a short moment.</summary>
+	public void FinishTogether()
+	{
+		if (_hobbyIndex == null || IsFinishing)
+		{
+			return;
+		}
+
+		if (FinishDelay.IsOn)
+		{
+			SayWhileBusy(_profile.AlmostDoneLines);
+			_finishTimer.Start(FinishDelay.PickSeconds());
+		}
+		else
+		{
+			OnFinished();
+		}
 	}
 
 	public void ReactToClick()
 	{
+		Schedule.RestartIdleTime();
 		Say(CurrentHobby is { ClickedLines.Length: > 0 } hobby ? hobby.ClickedLines : _profile.ClickedLines);
 	}
 
@@ -103,7 +146,7 @@ public partial class CompanionBehavior : Node
 		View.IsSwaying = false;
 
 		UpdateAnimation();
-		RestartLongIdleTimer();
+		Schedule.RestartIdleTime();
 	}
 
 	public void ReactToPickUp()
@@ -119,7 +162,7 @@ public partial class CompanionBehavior : Node
 		_isDragged = false;
 
 		UpdateAnimation();
-		RestartLongIdleTimer();
+		Schedule.RestartIdleTime();
 	}
 
 	public void StopTalking()
@@ -127,84 +170,114 @@ public partial class CompanionBehavior : Node
 		SpeechBubble.Close();
 	}
 
-	private void SwitchTo(CompanionHobby? hobby, int? hobbyIndex, IReadOnlyCollection<string> lines)
+	private void SwitchTo(int? hobbyIndex)
 	{
-		if (hobby == CurrentHobby)
-		{
-			return;
-		}
+		_hobbyIndex = hobbyIndex;
+		_finishTimer.Stop();
 
-		CurrentHobby = hobby;
-		ActivityChanged?.Invoke(hobbyIndex);
-
+		FollowSchedule();
 		StopTalking();
 		UpdateAnimation();
-		Say(lines);
+		ActivityChanged?.Invoke(hobbyIndex);
+	}
+
+	private void FollowSchedule()
+	{
+		if (_hobbyIndex is int index)
+		{
+			Schedule.BeginHobby(_modes.GetModeOf(index), _modes.GetPlan(index));
+		}
+		else
+		{
+			Schedule.BeginIdle();
+		}
+	}
+
+	/// <summary>The rules of the current activity may be different now, so its times start again.</summary>
+	private void ApplyChangedModes()
+	{
+		FollowSchedule();
+		ActivityChanged?.Invoke(_hobbyIndex);
+	}
+
+	private void OnFinished()
+	{
+		SwitchTo(null);
+		Say(_profile.DoneLines);
+	}
+
+	private void MakeComment()
+	{
+		// A comment is never important enough to interrupt something else.
+		bool isBusy = SpeechBubble.Visible || _isDragged || _isPetted || IsFinishing;
+		string[] lines = CurrentHobby?.Comments.Select(comment => comment.Line).ToArray() ?? [];
+
+		if (!isBusy && _linePicker.Pick(lines) is string line)
+		{
+			CompanionComment comment = CurrentHobby!.Comments.First(comment => comment.Line == line);
+			ShowLine(line, comment.Animation);
+		}
 	}
 
 	private void Say(IReadOnlyCollection<string> lines)
 	{
-		RestartLongIdleTimer();
-
 		if (_linePicker.Pick(lines) is string line)
 		{
-			SpeechBubble.Say(line, DesktopWindow);
-			UpdateAnimation();
+			ShowLine(line, _profile.TalkAnimation);
 		}
 	}
 
-	/// <summary>
-	/// Plays the most important animation of this moment: dragged, then petted, then talking, then the activity.
-	/// If there is no petted animation, the talk animation is used for as long as the petting lasts.
-	/// </summary>
-	private void UpdateAnimation()
+	/// <summary>Says something without stopping what it is doing.</summary>
+	private void SayWhileBusy(IReadOnlyCollection<string> lines)
 	{
-		bool isReacting = SpeechBubble.Visible || _isPetted;
-
-		if (_isDragged && !_profile.DraggedAnimation.IsEmpty)
+		if (_linePicker.Pick(lines) is string line)
 		{
-			View.Play(_profile.DraggedAnimation);
-		}
-		else if (_isPetted && !_profile.PettedAnimation.IsEmpty)
-		{
-			View.Play(_profile.PettedAnimation);
-		}
-		else if (isReacting && !_profile.TalkAnimation.IsEmpty)
-		{
-			View.Play(_profile.TalkAnimation);
-		}
-		else
-		{
-			View.Play(CurrentHobby?.Animation ?? _profile.IdleAnimation);
+			ShowLine(line, "");
 		}
 	}
 
-	private void OnFinishedTalking()
-	{
-		UpdateAnimation();
-		RestartLongIdleTimer();
-	}
-
-	/// <summary>Starts counting again. Only counts while idle, because a hobby keeps the companion busy.</summary>
-	private void RestartLongIdleTimer()
-	{
-		_longIdleTimer.Stop();
-
-		if (CurrentHobby == null && LongIdleMinutes > 0)
-		{
-			_longIdleTimer.Start(LongIdleMinutes * SecondsPerMinute);
-		}
-	}
-
-	private void OnIdleForLong()
+	/// <param name="line">The text to show.</param>
+	/// <param name="animation">Played for as long as the text is visible. Empty means no change.</param>
+	private void ShowLine(string line, StringName animation)
 	{
 		if (DesktopWindow.IsHidden)
 		{
-			RestartLongIdleTimer();
+			return;
 		}
-		else
+
+		_speechAnimation = animation;
+		SpeechBubble.Say(line, DesktopWindow);
+		UpdateAnimation();
+	}
+
+	private void UpdateAnimation()
+	{
+		View.Play(ChooseAnimation());
+	}
+
+	/// <summary>Chooses the most important animation of this moment. Animations without a name are skipped.</summary>
+	private StringName ChooseAnimation()
+	{
+		if (_isDragged && !_profile.DraggedAnimation.IsEmpty)
 		{
-			Say(_profile.LongIdleLines);
+			return _profile.DraggedAnimation;
 		}
+
+		if (_isPetted && !_profile.PettedAnimation.IsEmpty)
+		{
+			return _profile.PettedAnimation;
+		}
+
+		if (_isPetted && !_profile.TalkAnimation.IsEmpty)
+		{
+			return _profile.TalkAnimation;
+		}
+
+		if (SpeechBubble.Visible && !_speechAnimation.IsEmpty)
+		{
+			return _speechAnimation;
+		}
+
+		return CurrentHobby?.Animation ?? _profile.IdleAnimation;
 	}
 }

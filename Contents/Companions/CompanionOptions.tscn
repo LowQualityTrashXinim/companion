@@ -1,20 +1,29 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Contents/Companions/CompanionOptions.cs" id="1_options"]
+[ext_resource type="Script" path="res://Contents/Companions/ActivityOptions.cs" id="2_activities"]
+[ext_resource type="Script" path="res://Contents/Companions/ModeOptions.cs" id="3_modes"]
 
-[node name="CompanionOptions" type="Window" node_paths=PackedStringArray("SizeChoice", "FloatAboveSwitch", "LongIdleMinutesInput", "StartingCornerButton", "DoneButton")]
+[node name="CompanionOptions" type="Window" node_paths=PackedStringArray("SizeChoice", "FloatAboveSwitch", "LongIdleMinutesInput", "HobbyStartMinutesInput", "ChooseButton", "FinishDelaySwitch", "ShortestFinishInput", "LongestFinishInput", "StartingCornerButton", "ActivityTab", "ModeTab", "DoneButton")]
 title = "Companion options"
 initial_position = 4
-size = Vector2i(320, 234)
+size = Vector2i(500, 440)
 visible = false
 wrap_controls = true
 unresizable = true
 transient = true
 script = ExtResource("1_options")
-SizeChoice = NodePath("Background/Margin/Rows/SizeRow/SizeChoice")
-FloatAboveSwitch = NodePath("Background/Margin/Rows/FloatAboveSwitch")
-LongIdleMinutesInput = NodePath("Background/Margin/Rows/LongIdleRow/LongIdleMinutesInput")
-StartingCornerButton = NodePath("Background/Margin/Rows/StartingCornerButton")
+SizeChoice = NodePath("Background/Margin/Rows/Tabs/General/Rows/SizeRow/SizeChoice")
+FloatAboveSwitch = NodePath("Background/Margin/Rows/Tabs/General/Rows/FloatAboveSwitch")
+LongIdleMinutesInput = NodePath("Background/Margin/Rows/Tabs/General/Rows/LongIdleRow/LongIdleMinutesInput")
+HobbyStartMinutesInput = NodePath("Background/Margin/Rows/Tabs/General/Rows/HobbyStartRow/HobbyStartMinutesInput")
+ChooseButton = NodePath("Background/Margin/Rows/Tabs/General/Rows/ChooseButton")
+FinishDelaySwitch = NodePath("Background/Margin/Rows/Tabs/General/Rows/FinishDelaySwitch")
+ShortestFinishInput = NodePath("Background/Margin/Rows/Tabs/General/Rows/FinishRow/ShortestFinishInput")
+LongestFinishInput = NodePath("Background/Margin/Rows/Tabs/General/Rows/FinishRow/LongestFinishInput")
+StartingCornerButton = NodePath("Background/Margin/Rows/Tabs/General/Rows/StartingCornerButton")
+ActivityTab = NodePath("Background/Margin/Rows/Tabs/Activities")
+ModeTab = NodePath("Background/Margin/Rows/Tabs/Modes")
 DoneButton = NodePath("Background/Margin/Rows/DoneButton")
 
 [node name="Background" type="PanelContainer" parent="."]
@@ -25,43 +34,197 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="Background"]
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
 [node name="Rows" type="VBoxContainer" parent="Background/Margin"]
-custom_minimum_size = Vector2(288, 0)
 theme_override_constants/separation = 12
 
-[node name="SizeRow" type="HBoxContainer" parent="Background/Margin/Rows"]
+[node name="Tabs" type="TabContainer" parent="Background/Margin/Rows"]
+size_flags_vertical = 3
+current_tab = 0
 
-[node name="SizeLabel" type="Label" parent="Background/Margin/Rows/SizeRow"]
+[node name="General" type="MarginContainer" parent="Background/Margin/Rows/Tabs"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="Rows" type="VBoxContainer" parent="Background/Margin/Rows/Tabs/General"]
+theme_override_constants/separation = 12
+
+[node name="SizeRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/General/Rows"]
+
+[node name="SizeLabel" type="Label" parent="Background/Margin/Rows/Tabs/General/Rows/SizeRow"]
 size_flags_horizontal = 3
 text = "Size"
 
-[node name="SizeChoice" type="OptionButton" parent="Background/Margin/Rows/SizeRow"]
-custom_minimum_size = Vector2(96, 0)
+[node name="SizeChoice" type="OptionButton" parent="Background/Margin/Rows/Tabs/General/Rows/SizeRow"]
+custom_minimum_size = Vector2(112, 0)
 
-[node name="FloatAboveSwitch" type="CheckButton" parent="Background/Margin/Rows"]
+[node name="FloatAboveSwitch" type="CheckButton" parent="Background/Margin/Rows/Tabs/General/Rows"]
 text = "Float above other windows"
 
-[node name="LongIdleRow" type="HBoxContainer" parent="Background/Margin/Rows"]
+[node name="LongIdleRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/General/Rows"]
 
-[node name="LongIdleLabel" type="Label" parent="Background/Margin/Rows/LongIdleRow"]
+[node name="LongIdleLabel" type="Label" parent="Background/Margin/Rows/Tabs/General/Rows/LongIdleRow"]
 size_flags_horizontal = 3
-text = "Speaks up when idle
-(0 = never)"
+text = "Speaks up when idle for (0 = never)"
 
-[node name="LongIdleMinutesInput" type="SpinBox" parent="Background/Margin/Rows/LongIdleRow"]
+[node name="LongIdleMinutesInput" type="SpinBox" parent="Background/Margin/Rows/Tabs/General/Rows/LongIdleRow"]
 custom_minimum_size = Vector2(112, 0)
-size_flags_vertical = 4
 max_value = 240.0
 rounded = true
 suffix = "min"
 
-[node name="StartingCornerButton" type="Button" parent="Background/Margin/Rows"]
+[node name="HobbyStartRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/General/Rows"]
+
+[node name="HobbyStartLabel" type="Label" parent="Background/Margin/Rows/Tabs/General/Rows/HobbyStartRow"]
+size_flags_horizontal = 3
+text = "Starts a hobby after idling for (0 = never)"
+
+[node name="HobbyStartMinutesInput" type="SpinBox" parent="Background/Margin/Rows/Tabs/General/Rows/HobbyStartRow"]
+custom_minimum_size = Vector2(112, 0)
+max_value = 240.0
+rounded = true
+suffix = "min"
+
+[node name="ChooseButton" type="Button" parent="Background/Margin/Rows/Tabs/General/Rows"]
+text = "Start a hobby now"
+
+[node name="FinishDelaySwitch" type="CheckButton" parent="Background/Margin/Rows/Tabs/General/Rows"]
+text = "Needs a moment to finish when I am done"
+
+[node name="FinishRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/General/Rows"]
+
+[node name="FinishLabel" type="Label" parent="Background/Margin/Rows/Tabs/General/Rows/FinishRow"]
+size_flags_horizontal = 3
+text = "That moment takes from / to"
+
+[node name="ShortestFinishInput" type="SpinBox" parent="Background/Margin/Rows/Tabs/General/Rows/FinishRow"]
+custom_minimum_size = Vector2(112, 0)
+max_value = 60.0
+rounded = true
+suffix = "s"
+
+[node name="LongestFinishInput" type="SpinBox" parent="Background/Margin/Rows/Tabs/General/Rows/FinishRow"]
+custom_minimum_size = Vector2(112, 0)
+max_value = 60.0
+rounded = true
+suffix = "s"
+
+[node name="StartingCornerButton" type="Button" parent="Background/Margin/Rows/Tabs/General/Rows"]
 text = "Move to starting corner"
+
+[node name="Activities" type="MarginContainer" parent="Background/Margin/Rows/Tabs" node_paths=PackedStringArray("Table")]
+visible = false
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+script = ExtResource("2_activities")
+Table = NodePath("Rows/Scroll/Table")
+
+[node name="Rows" type="VBoxContainer" parent="Background/Margin/Rows/Tabs/Activities"]
+theme_override_constants/separation = 12
+
+[node name="Hint" type="Label" parent="Background/Margin/Rows/Tabs/Activities/Rows"]
+text = "The times only count for modes that end by themselves."
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+
+[node name="Scroll" type="ScrollContainer" parent="Background/Margin/Rows/Tabs/Activities/Rows"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Table" type="GridContainer" parent="Background/Margin/Rows/Tabs/Activities/Rows/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="NameHeader" type="Label" parent="Background/Margin/Rows/Tabs/Activities/Rows/Scroll/Table"]
+size_flags_horizontal = 3
+text = "Activity"
+
+[node name="ModeHeader" type="Label" parent="Background/Margin/Rows/Tabs/Activities/Rows/Scroll/Table"]
+text = "Mode"
+
+[node name="ShortestHeader" type="Label" parent="Background/Margin/Rows/Tabs/Activities/Rows/Scroll/Table"]
+text = "Takes from"
+
+[node name="LongestHeader" type="Label" parent="Background/Margin/Rows/Tabs/Activities/Rows/Scroll/Table"]
+text = "to"
+
+[node name="Modes" type="MarginContainer" parent="Background/Margin/Rows/Tabs" node_paths=PackedStringArray("ModeChoice", "DeleteButton", "EndsByItselfSwitch", "CanStartByItselfSwitch", "ShortestCommentInput", "LongestCommentInput", "NewNameInput", "AddButton")]
+visible = false
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+script = ExtResource("3_modes")
+ModeChoice = NodePath("Rows/ModeRow/ModeChoice")
+DeleteButton = NodePath("Rows/ModeRow/DeleteButton")
+EndsByItselfSwitch = NodePath("Rows/EndsByItselfSwitch")
+CanStartByItselfSwitch = NodePath("Rows/CanStartByItselfSwitch")
+ShortestCommentInput = NodePath("Rows/CommentRow/ShortestCommentInput")
+LongestCommentInput = NodePath("Rows/CommentRow/LongestCommentInput")
+NewNameInput = NodePath("Rows/NewRow/NewNameInput")
+AddButton = NodePath("Rows/NewRow/AddButton")
+
+[node name="Rows" type="VBoxContainer" parent="Background/Margin/Rows/Tabs/Modes"]
+theme_override_constants/separation = 12
+
+[node name="ModeRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/Modes/Rows"]
+
+[node name="ModeLabel" type="Label" parent="Background/Margin/Rows/Tabs/Modes/Rows/ModeRow"]
+size_flags_horizontal = 3
+text = "Mode"
+
+[node name="ModeChoice" type="OptionButton" parent="Background/Margin/Rows/Tabs/Modes/Rows/ModeRow"]
+custom_minimum_size = Vector2(160, 0)
+
+[node name="DeleteButton" type="Button" parent="Background/Margin/Rows/Tabs/Modes/Rows/ModeRow"]
+text = "Delete"
+
+[node name="EndsByItselfSwitch" type="CheckButton" parent="Background/Margin/Rows/Tabs/Modes/Rows"]
+text = "Ends by itself after a while"
+
+[node name="CanStartByItselfSwitch" type="CheckButton" parent="Background/Margin/Rows/Tabs/Modes/Rows"]
+text = "The companion may start it by itself"
+
+[node name="CommentRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/Modes/Rows"]
+
+[node name="CommentLabel" type="Label" parent="Background/Margin/Rows/Tabs/Modes/Rows/CommentRow"]
+size_flags_horizontal = 3
+text = "Comments every (0 = never)"
+
+[node name="ShortestCommentInput" type="SpinBox" parent="Background/Margin/Rows/Tabs/Modes/Rows/CommentRow"]
+custom_minimum_size = Vector2(112, 0)
+min_value = -1.0
+max_value = 240.0
+rounded = true
+suffix = "min"
+
+[node name="LongestCommentInput" type="SpinBox" parent="Background/Margin/Rows/Tabs/Modes/Rows/CommentRow"]
+custom_minimum_size = Vector2(112, 0)
+min_value = -1.0
+max_value = 240.0
+rounded = true
+suffix = "min"
+
+[node name="Line" type="HSeparator" parent="Background/Margin/Rows/Tabs/Modes/Rows"]
+
+[node name="NewRow" type="HBoxContainer" parent="Background/Margin/Rows/Tabs/Modes/Rows"]
+
+[node name="NewNameInput" type="LineEdit" parent="Background/Margin/Rows/Tabs/Modes/Rows/NewRow"]
+size_flags_horizontal = 3
+placeholder_text = "Name of a new mode"
+max_length = 30
+
+[node name="AddButton" type="Button" parent="Background/Margin/Rows/Tabs/Modes/Rows/NewRow"]
+text = "Add mode"
 
 [node name="DoneButton" type="Button" parent="Background/Margin/Rows"]
 text = "Done"

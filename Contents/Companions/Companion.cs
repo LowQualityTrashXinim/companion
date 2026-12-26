@@ -1,4 +1,3 @@
-using System.Linq;
 using CompanionApp.Common.Utilities;
 using Godot;
 
@@ -11,6 +10,8 @@ namespace CompanionApp.Contents.Companions;
 public partial class Companion : Node2D
 {
 	private readonly CompanionSettings _settings = new();
+
+	private CompanionModes _modes = null!;
 
 	[Export]
 	public DesktopWindow DesktopWindow { get; set; } = null!;
@@ -27,6 +28,9 @@ public partial class Companion : Node2D
 
 	[Export]
 	public CompanionBehavior Behavior { get; set; } = null!;
+
+	[Export]
+	public CompanionSchedule Schedule { get; set; } = null!;
 
 	[Export]
 	public PettingDetector PettingDetector { get; set; } = null!;
@@ -46,12 +50,15 @@ public partial class Companion : Node2D
 
 		RequireValidProfile();
 
+		_modes = new CompanionModes(Profile, _settings);
+
 		ShowProfile();
 		RestoreWindow();
 		ConnectControls();
 
-		SetLongIdleMinutes(_settings.LongIdleMinutes ?? Profile.LongIdleMinutes);
-		Behavior.Begin(Profile);
+		RestoreBehavior();
+
+		Behavior.Begin(Profile, _modes);
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -69,6 +76,7 @@ public partial class Companion : Node2D
 		SceneLinks.Require(this, Profile, nameof(Profile));
 		SceneLinks.Require(this, View, nameof(View));
 		SceneLinks.Require(this, Behavior, nameof(Behavior));
+		SceneLinks.Require(this, Schedule, nameof(Schedule));
 		SceneLinks.Require(this, PettingDetector, nameof(PettingDetector));
 		SceneLinks.Require(this, Menu, nameof(Menu));
 		SceneLinks.Require(this, Options, nameof(Options));
@@ -87,7 +95,8 @@ public partial class Companion : Node2D
 	{
 		View.SetArt(Profile);
 		DesktopWindow.SetNormalSize(Profile.GetSizeOnScreen());
-		Menu.ShowHobbies(Profile.Hobbies.Select(hobby => hobby.Name));
+		Menu.ShowHobbies(Profile.Hobbies, _modes);
+		Options.ShowActivities(Profile.Hobbies, _modes);
 	}
 
 	private void RestoreWindow()
@@ -106,6 +115,15 @@ public partial class Companion : Node2D
 		}
 	}
 
+	/// <summary>Uses what the user chose before, or else what the developer chose in the profile.</summary>
+	private void RestoreBehavior()
+	{
+		SetLongIdleMinutes(_settings.LongIdleMinutes ?? Profile.LongIdleMinutes);
+		SetHobbyStartMinutes(_settings.HobbyStartMinutes ?? Profile.HobbyStartMinutes);
+		SetFinishDelay(_settings.FinishDelay
+			?? new FinishDelay(Profile.HasFinishDelay, Profile.ShortestFinishSeconds, Profile.LongestFinishSeconds));
+	}
+
 	private void ConnectControls()
 	{
 		// Only the companion itself reacts to the mouse. The empty space around it does not.
@@ -119,9 +137,12 @@ public partial class Companion : Node2D
 		PettingDetector.PettingStarted += Behavior.ReactToPettingStart;
 		PettingDetector.PettingEnded += Behavior.ReactToPettingEnd;
 
+		_modes.Changed += () => Menu.ShowHobbies(Profile.Hobbies, _modes);
 		Behavior.ActivityChanged += Menu.ShowCurrentActivity;
 		Menu.IdleRequested += Behavior.StartIdle;
 		Menu.HobbyRequested += Behavior.StartHobby;
+		Menu.ChooseRequested += Behavior.ChooseHobby;
+		Menu.FinishRequested += Behavior.FinishTogether;
 
 		Menu.FloatAboveChanged += ChangeFloatAbove;
 		Menu.HideRequested += HideCompanion;
@@ -131,6 +152,9 @@ public partial class Companion : Node2D
 		Options.ScaleChanged += ChangeScale;
 		Options.FloatAboveChanged += ChangeFloatAbove;
 		Options.LongIdleMinutesChanged += ChangeLongIdleMinutes;
+		Options.HobbyStartMinutesChanged += ChangeHobbyStartMinutes;
+		Options.FinishDelayChanged += ChangeFinishDelay;
+		Options.ChooseRequested += Behavior.ChooseHobby;
 		Options.StartingCornerRequested += ReturnToStartingCorner;
 
 		TrayIcon.Pressed += (_, _) => DesktopWindow.ShowWindow();
@@ -161,6 +185,18 @@ public partial class Companion : Node2D
 		_settings.LongIdleMinutes = minutes;
 	}
 
+	private void ChangeHobbyStartMinutes(int minutes)
+	{
+		SetHobbyStartMinutes(minutes);
+		_settings.HobbyStartMinutes = minutes;
+	}
+
+	private void ChangeFinishDelay(FinishDelay delay)
+	{
+		SetFinishDelay(delay);
+		_settings.FinishDelay = delay;
+	}
+
 	private void ReturnToStartingCorner()
 	{
 		DesktopWindow.MoveToStartingCorner();
@@ -181,8 +217,20 @@ public partial class Companion : Node2D
 
 	private void SetLongIdleMinutes(int minutes)
 	{
-		Behavior.LongIdleMinutes = minutes;
+		Schedule.LongIdleMinutes = minutes;
 		Options.ShowLongIdleMinutes(minutes);
+	}
+
+	private void SetHobbyStartMinutes(int minutes)
+	{
+		Schedule.HobbyStartMinutes = minutes;
+		Options.ShowHobbyStartMinutes(minutes);
+	}
+
+	private void SetFinishDelay(FinishDelay delay)
+	{
+		Behavior.FinishDelay = delay;
+		Options.ShowFinishDelay(delay);
 	}
 
 	private void SetFloatAbove(bool isOn)

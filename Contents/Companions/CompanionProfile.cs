@@ -56,10 +56,31 @@ public partial class CompanionProfile : Resource
 	[Export]
 	public float HeadSway { get; set; } = 28f;
 
-	[ExportGroup("Hobbies")]
+	[ExportGroup("Activities")]
+
+	/// <summary>The built-in modes, such as Hobby and Work. The user can change them and add more.</summary>
+	[Export]
+	public Godot.Collections.Array<CompanionMode> Modes { get; set; } = [];
 
 	[Export]
 	public Godot.Collections.Array<CompanionHobby> Hobbies { get; set; } = [];
+
+	/// <summary>
+	/// How long the companion must be left idle before it may start a hobby by itself.
+	/// A random 1 to 3 minutes is added. 0 turns this off. The user can choose another time.
+	/// </summary>
+	[Export]
+	public int HobbyStartMinutes { get; set; } = 10;
+
+	/// <summary>Whether the companion needs a moment to finish after the user is done. The user can change this.</summary>
+	[Export]
+	public bool HasFinishDelay { get; set; } = true;
+
+	[Export]
+	public int ShortestFinishSeconds { get; set; } = 3;
+
+	[Export]
+	public int LongestFinishSeconds { get; set; } = 6;
 
 	[ExportGroup("Dialog")]
 
@@ -76,6 +97,14 @@ public partial class CompanionProfile : Resource
 	/// <summary>Said when the user picks the companion up.</summary>
 	[Export]
 	public string[] DraggedLines { get; set; } = Array.Empty<string>();
+
+	/// <summary>Said when the user is done with their work, while the companion still needs a moment.</summary>
+	[Export]
+	public string[] AlmostDoneLines { get; set; } = Array.Empty<string>();
+
+	/// <summary>Said when the companion has finished its work too.</summary>
+	[Export]
+	public string[] DoneLines { get; set; } = Array.Empty<string>();
 
 	/// <summary>Said when the companion was left idle for a long time.</summary>
 	[Export]
@@ -107,11 +136,44 @@ public partial class CompanionProfile : Resource
 			return "The companion profile has an empty entry in 'Hobbies'. Fill it in or remove it.";
 		}
 
+		if (FindActivityProblem() is string problem)
+		{
+			return problem;
+		}
+
 		StringName? brokenAnimation = GetUsedAnimations().FirstOrDefault(name => !HasFrames(name));
 
 		return brokenAnimation == null
 			? null
 			: $"The companion profile uses the animation '{brokenAnimation}', but its sprite frames have no pictures under that name.";
+	}
+
+	private string? FindActivityProblem()
+	{
+		if (Modes.Count == 0 || Modes.Any(mode => mode == null || mode.Name.Length == 0))
+		{
+			return "The companion profile needs at least one entry in 'Modes', and every mode needs a name.";
+		}
+
+		if (Hobbies.Select(hobby => hobby.Name).Distinct().Count() != Hobbies.Count)
+		{
+			return "Two hobbies in the companion profile have the same name. Every hobby needs a different one.";
+		}
+
+		foreach (CompanionHobby hobby in Hobbies)
+		{
+			if (Modes.All(mode => mode.Name != hobby.ModeName))
+			{
+				return $"The hobby '{hobby.Name}' uses the mode '{hobby.ModeName}', which is not in the profile's 'Modes'.";
+			}
+
+			if (hobby.Comments.Any(comment => comment == null))
+			{
+				return $"The hobby '{hobby.Name}' has an empty entry in 'Comments'. Fill it in or remove it.";
+			}
+		}
+
+		return null;
 	}
 
 	/// <summary>Returns the size of the largest frame, which is the space the companion needs.</summary>
@@ -161,6 +223,11 @@ public partial class CompanionProfile : Resource
 		foreach (CompanionHobby hobby in Hobbies)
 		{
 			yield return hobby.Animation;
+
+			foreach (CompanionComment comment in hobby.Comments.Where(comment => !comment.Animation.IsEmpty))
+			{
+				yield return comment.Animation;
+			}
 		}
 	}
 

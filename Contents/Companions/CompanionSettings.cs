@@ -1,9 +1,13 @@
 using CompanionApp.Common.Utilities;
 using Godot;
+using Godot.Collections;
 
 namespace CompanionApp.Contents.Companions;
 
-/// <summary>What the companion remembers between restarts. Every change is saved right away.</summary>
+/// <summary>
+/// What the companion remembers between restarts. Every change is saved right away.
+/// A value is null if the user never chose one. The companion profile is used then.
+/// </summary>
 public sealed class CompanionSettings
 {
 	private const string Section = "companion";
@@ -11,6 +15,12 @@ public sealed class CompanionSettings
 	private const string ScaleKey = "scale";
 	private const string FloatsAboveKey = "floats_above_other_windows";
 	private const string LongIdleMinutesKey = "long_idle_minutes";
+	private const string HobbyStartMinutesKey = "hobby_start_minutes";
+	private const string HasFinishDelayKey = "has_finish_delay";
+	private const string ShortestFinishSecondsKey = "shortest_finish_seconds";
+	private const string LongestFinishSecondsKey = "longest_finish_seconds";
+	private const string ModesKey = "modes";
+	private const string HobbyPlansKey = "hobby_plans";
 
 	private const float SmallestScale = 0.5f;
 	private const float LargestScale = 2f;
@@ -20,14 +30,8 @@ public sealed class CompanionSettings
 	/// <summary>Where the window was last left, or null if it was never moved.</summary>
 	public Vector2I? Position
 	{
-		get => _file.Has(Section, PositionKey) ? _file.Get(Section, PositionKey, Vector2I.Zero) : null;
-		set
-		{
-			if (value is Vector2I position)
-			{
-				Save(PositionKey, position);
-			}
-		}
+		get => GetOptional(PositionKey, Vector2I.Zero);
+		set => SaveOptional(PositionKey, value);
 	}
 
 	/// <summary>1 is the normal size.</summary>
@@ -43,16 +47,67 @@ public sealed class CompanionSettings
 		set => Save(FloatsAboveKey, value);
 	}
 
-	/// <summary>How long the companion waits before it speaks up when idle, or null if the user never chose.</summary>
+	/// <summary>How long the companion waits before it speaks up when idle.</summary>
 	public int? LongIdleMinutes
 	{
-		get => _file.Has(Section, LongIdleMinutesKey) ? Mathf.Max(_file.Get(Section, LongIdleMinutesKey, 0), 0) : null;
+		get => GetOptional(LongIdleMinutesKey, 0);
+		set => SaveOptional(LongIdleMinutesKey, value);
+	}
+
+	/// <summary>How long the companion waits before it starts a hobby by itself.</summary>
+	public int? HobbyStartMinutes
+	{
+		get => GetOptional(HobbyStartMinutesKey, 0);
+		set => SaveOptional(HobbyStartMinutesKey, value);
+	}
+
+	/// <summary>Whether and how long the companion takes to finish its work after the user.</summary>
+	public FinishDelay? FinishDelay
+	{
+		get => _file.Has(Section, HasFinishDelayKey)
+			? new FinishDelay(
+				_file.Get(Section, HasFinishDelayKey, true),
+				_file.Get(Section, ShortestFinishSecondsKey, 0),
+				_file.Get(Section, LongestFinishSecondsKey, 0))
+			: null;
 		set
 		{
-			if (value is int minutes)
+			if (value != null)
 			{
-				Save(LongIdleMinutesKey, minutes);
+				_file.Set(Section, HasFinishDelayKey, value.IsOn);
+				_file.Set(Section, ShortestFinishSecondsKey, value.ShortestSeconds);
+				_file.Set(Section, LongestFinishSecondsKey, value.LongestSeconds);
+				_file.Save();
 			}
+		}
+	}
+
+	/// <summary>The rules of every mode, by name. Written and read by <see cref="CompanionModes"/>.</summary>
+	public Dictionary Modes
+	{
+		get => _file.Get(Section, ModesKey, new Dictionary());
+		set => Save(ModesKey, value);
+	}
+
+	/// <summary>The plan of every hobby, by name. Written and read by <see cref="CompanionModes"/>.</summary>
+	public Dictionary HobbyPlans
+	{
+		get => _file.Get(Section, HobbyPlansKey, new Dictionary());
+		set => Save(HobbyPlansKey, value);
+	}
+
+	private T? GetOptional<[MustBeVariant] T>(string key, T fallback)
+		where T : struct
+	{
+		return _file.Has(Section, key) ? _file.Get(Section, key, fallback) : null;
+	}
+
+	private void SaveOptional<[MustBeVariant] T>(string key, T? value)
+		where T : struct
+	{
+		if (value is T chosenValue)
+		{
+			Save(key, chosenValue);
 		}
 	}
 

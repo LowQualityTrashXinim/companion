@@ -7,18 +7,20 @@
 [ext_resource type="Script" path="res://Contents/Companions/PettingDetector.cs" id="5_petting"]
 [ext_resource type="Script" path="res://Contents/Companions/CompanionView.cs" id="6_view"]
 [ext_resource type="Script" path="res://Contents/Companions/CompanionBehavior.cs" id="7_behavior"]
+[ext_resource type="Script" path="res://Contents/Companions/CompanionSchedule.cs" id="12_schedule"]
 [ext_resource type="PackedScene" path="res://Contents/Companions/SpeechBubble.tscn" id="8_bubble"]
 [ext_resource type="Script" path="res://Contents/Companions/CompanionMenu.cs" id="9_menu"]
 [ext_resource type="PackedScene" path="res://Contents/Companions/CompanionOptions.tscn" id="10_options"]
 [ext_resource type="Texture2D" path="res://Assets/Arts/companion_tray_icon.svg" id="11_tray"]
 
-[node name="Companion" type="Node2D" node_paths=PackedStringArray("DesktopWindow", "WindowDragger", "View", "Behavior", "PettingDetector", "Menu", "Options", "TrayIcon")]
+[node name="Companion" type="Node2D" node_paths=PackedStringArray("DesktopWindow", "WindowDragger", "View", "Behavior", "Schedule", "PettingDetector", "Menu", "Options", "TrayIcon")]
 script = ExtResource("1_companion")
 DesktopWindow = NodePath("DesktopWindow")
 WindowDragger = NodePath("WindowDragger")
 Profile = ExtResource("2_profile")
 View = NodePath("View")
 Behavior = NodePath("Behavior")
+Schedule = NodePath("Schedule")
 PettingDetector = NodePath("PettingDetector")
 Menu = NodePath("Menu")
 Options = NodePath("Options")
@@ -45,11 +47,15 @@ Pupils = NodePath("Pupils")
 
 [node name="SpeechBubble" parent="." instance=ExtResource("8_bubble")]
 
-[node name="Behavior" type="Node" parent="." node_paths=PackedStringArray("View", "SpeechBubble", "DesktopWindow")]
+[node name="Schedule" type="Node" parent="."]
+script = ExtResource("12_schedule")
+
+[node name="Behavior" type="Node" parent="." node_paths=PackedStringArray("View", "SpeechBubble", "DesktopWindow", "Schedule")]
 script = ExtResource("7_behavior")
 View = NodePath("../View")
 SpeechBubble = NodePath("../SpeechBubble")
 DesktopWindow = NodePath("../DesktopWindow")
+Schedule = NodePath("../Schedule")
 
 [node name="Menu" type="PopupMenu" parent="."]
 script = ExtResource("9_menu")
