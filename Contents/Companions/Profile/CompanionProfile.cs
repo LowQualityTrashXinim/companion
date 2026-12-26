@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CompanionApp.Common.Drawing;
 using Godot;
 
 namespace CompanionApp.Contents.Companions.Profile;
@@ -13,27 +14,20 @@ namespace CompanionApp.Contents.Companions.Profile;
 [GlobalClass]
 public partial class CompanionProfile : Resource
 {
-	/// <summary>Add this to an animation's name to give it pupils that follow the mouse.</summary>
-	public const string PupilsSuffix = "_pupils";
-
-	[ExportGroup("Art")]
-
-	/// <summary>All animations. Each one has its own speed, set in Godot's SpriteFrames editor.</summary>
+	/// <summary>The character. Choose another art resource here to give the companion another look.</summary>
 	[Export]
-	public SpriteFrames Frames { get; set; } = null!;
+	public CompanionArt Art { get; set; } = null!;
 
-	/// <summary>How tall one frame is on the desktop at 100% size, whatever size it was drawn at.</summary>
+	/// <summary>How tall the character is on the desktop at 100% size, whatever size it was drawn at.</summary>
 	[Export]
 	public int HeightOnScreen { get; set; } = 320;
 
-	/// <summary>Turn on for pixel art, so it stays sharp when enlarged.</summary>
-	[Export]
-	public bool IsPixelArt { get; set; }
+	[ExportGroup("Animations")]
 
 	[Export]
 	public StringName IdleAnimation { get; set; } = "idle";
 
-	/// <summary>Played while talking. Leave empty to keep the current animation instead.</summary>
+	/// <summary>Played while talking. Leave empty to keep the current animation instead. The same happens if the character does not have it.</summary>
 	[Export]
 	public StringName TalkAnimation { get; set; } = "talk";
 
@@ -41,20 +35,12 @@ public partial class CompanionProfile : Resource
 	[Export]
 	public StringName DraggedAnimation { get; set; } = "dragged";
 
-	/// <summary>Played while the user holds the mouse on the head. Leave empty to play the talk animation.</summary>
-	[Export]
-	public StringName PettedAnimation { get; set; } = "petted";
-
 	/// <summary>
-	/// Where the head is, in the pixels of one frame. Holding the mouse here pets the companion.
-	/// Holding it anywhere else picks the companion up. Leave it empty to use the upper half.
+	/// Played while the user holds the mouse on the head. Leave empty to play the talk animation.
+	/// During a hobby the companion keeps the hobby animation instead.
 	/// </summary>
 	[Export]
-	public Rect2 HeadArea { get; set; }
-
-	/// <summary>How far the head follows the mouse to each side during petting, in the art's pixels. 0 turns it off.</summary>
-	[Export]
-	public float HeadSway { get; set; } = 28f;
+	public StringName PettedAnimation { get; set; } = "petted";
 
 	[ExportGroup("Activities")]
 
@@ -121,9 +107,9 @@ public partial class CompanionProfile : Resource
 	/// <returns>What is wrong and how to fix it, or null if everything is fine.</returns>
 	public string? FindProblem()
 	{
-		if (Frames == null)
+		if (Art == null)
 		{
-			return "The companion profile has no sprite frames. Set 'Frames' in the Inspector.";
+			return "The companion profile has no art. Set 'Art' in the Inspector.";
 		}
 
 		if (HeightOnScreen <= 0)
@@ -136,16 +122,7 @@ public partial class CompanionProfile : Resource
 			return "The companion profile has an empty entry in 'Hobbies'. Fill it in or remove it.";
 		}
 
-		if (FindActivityProblem() is string problem)
-		{
-			return problem;
-		}
-
-		StringName? brokenAnimation = GetUsedAnimations().FirstOrDefault(name => !HasFrames(name));
-
-		return brokenAnimation == null
-			? null
-			: $"The companion profile uses the animation '{brokenAnimation}', but its sprite frames have no pictures under that name.";
+		return FindActivityProblem() ?? Art.FindProblem(GetNeededAnimations());
 	}
 
 	private string? FindActivityProblem()
@@ -176,63 +153,30 @@ public partial class CompanionProfile : Resource
 		return null;
 	}
 
-	/// <summary>Returns the size of the largest frame, which is the space the companion needs.</summary>
-	public Vector2I GetFrameSize()
-	{
-		Vector2 largestSize = Vector2.One;
-
-		foreach (StringName animation in GetUsedAnimations())
-		{
-			for (int i = 0; i < Frames.GetFrameCount(animation); i++)
-			{
-				Texture2D? texture = Frames.GetFrameTexture(animation, i);
-				largestSize = largestSize.Max(texture?.GetSize() ?? Vector2.One);
-			}
-		}
-
-		return (Vector2I)largestSize;
-	}
-
-	/// <summary>Returns how much space one frame takes up on the desktop at 100% size.</summary>
+	/// <summary>Returns how much space the character takes up on the desktop at 100% size.</summary>
 	public Vector2I GetSizeOnScreen()
 	{
-		Vector2 frameSize = GetFrameSize();
+		Vector2 artSize = Art.GetSize();
 
-		return (Vector2I)(frameSize * (HeightOnScreen / frameSize.Y)).Round();
+		return (Vector2I)(artSize * (HeightOnScreen / artSize.Y)).Round();
 	}
 
-	private IEnumerable<StringName> GetUsedAnimations()
+	/// <summary>
+	/// Returns the animations a character may leave out: for talking, being picked up, being petted and comments.
+	/// The companion then keeps the animation it is already playing.
+	/// </summary>
+	public IEnumerable<StringName> GetOptionalAnimations()
 	{
-		yield return IdleAnimation;
-
-		if (!TalkAnimation.IsEmpty)
-		{
-			yield return TalkAnimation;
-		}
-
-		if (!DraggedAnimation.IsEmpty)
-		{
-			yield return DraggedAnimation;
-		}
-
-		if (!PettedAnimation.IsEmpty)
-		{
-			yield return PettedAnimation;
-		}
-
-		foreach (CompanionHobby hobby in Hobbies)
-		{
-			yield return hobby.Animation;
-
-			foreach (CompanionComment comment in hobby.Comments.Where(comment => !comment.Animation.IsEmpty))
-			{
-				yield return comment.Animation;
-			}
-		}
+		return Hobbies
+			.SelectMany(hobby => hobby.Comments)
+			.Select(comment => comment.Animation)
+			.Concat([TalkAnimation, DraggedAnimation, PettedAnimation])
+			.Where(animation => !animation.IsEmpty)
+			.Distinct();
 	}
 
-	private bool HasFrames(StringName animation)
+	private IEnumerable<StringName> GetNeededAnimations()
 	{
-		return Frames.HasAnimation(animation) && Frames.GetFrameCount(animation) > 0;
+		return Hobbies.Select(hobby => hobby.Animation).Prepend(IdleAnimation);
 	}
 }

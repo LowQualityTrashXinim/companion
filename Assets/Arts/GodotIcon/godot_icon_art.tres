@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PuppetArt" format=3 uid="uid://jfbnwsa87vj1"]
+
+[ext_resource type="Script" path="res://Common/Drawing/PuppetArt.cs" id="1_art"]
+[ext_resource type="PackedScene" path="res://Assets/Arts/GodotIcon/godot_icon.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_art")
+Scene = ExtResource("2_scene")
+Size = Vector2i(660, 656)
+HeadArea = Rect2(74, 92, 512, 256)

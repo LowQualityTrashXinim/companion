@@ -1,19 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bcooqoo3x70hk"]
 
-[ext_resource type="Script" path="res://Contents/Companions/Companion.cs" id="1_companion"]
-[ext_resource type="Resource" path="res://Contents/Companions/Profile/companion_profile.tres" id="2_profile"]
-[ext_resource type="Script" path="res://Common/Utilities/DesktopWindow.cs" id="3_window"]
-[ext_resource type="Script" path="res://Common/Utilities/WindowDragger.cs" id="4_dragger"]
-[ext_resource type="Script" path="res://Contents/Companions/Behavior/PettingDetector.cs" id="5_petting"]
-[ext_resource type="Script" path="res://Contents/Companions/CompanionView.cs" id="6_view"]
-[ext_resource type="Script" path="res://Contents/Companions/Behavior/CompanionBehavior.cs" id="7_behavior"]
-[ext_resource type="Script" path="res://Contents/Companions/Behavior/CompanionSchedule.cs" id="12_schedule"]
+[ext_resource type="Script" uid="uid://csp5wxk08cbkw" path="res://Contents/Companions/Companion.cs" id="1_companion"]
+[ext_resource type="Resource" uid="uid://chwckbx7jrcns" path="res://Contents/Companions/Profile/companion_profile.tres" id="2_profile"]
+[ext_resource type="Script" uid="uid://ce50a426x2kkd" path="res://Common/Utilities/DesktopWindow.cs" id="3_window"]
+[ext_resource type="Script" uid="uid://d0mhnr6wymf7w" path="res://Common/Utilities/WindowDragger.cs" id="4_dragger"]
+[ext_resource type="Script" uid="uid://kophhmdwdgnb" path="res://Contents/Companions/Behavior/PettingDetector.cs" id="5_petting"]
+[ext_resource type="Script" uid="uid://dgea6il4boaof" path="res://Common/Drawing/CompanionView.cs" id="6_view"]
+[ext_resource type="Script" uid="uid://ibnfo7gq8mgn" path="res://Contents/Companions/Behavior/CompanionBehavior.cs" id="7_behavior"]
 [ext_resource type="PackedScene" path="res://Contents/Companions/SpeechBubble.tscn" id="8_bubble"]
-[ext_resource type="Script" path="res://Contents/Companions/Menus/CompanionMenu.cs" id="9_menu"]
+[ext_resource type="Script" uid="uid://dqlj0buj0hetc" path="res://Contents/Companions/Menus/CompanionMenu.cs" id="9_menu"]
 [ext_resource type="PackedScene" path="res://Contents/Companions/Menus/CompanionOptions.tscn" id="10_options"]
-[ext_resource type="Texture2D" path="res://Assets/Arts/companion_tray_icon.svg" id="11_tray"]
+[ext_resource type="Texture2D" uid="uid://bm2o6i53ri7r1" path="res://Assets/Arts/companion_tray_icon.svg" id="11_tray"]
+[ext_resource type="Script" uid="uid://dluoblei3wsfh" path="res://Contents/Companions/Behavior/CompanionSchedule.cs" id="12_schedule"]
 
-[node name="Companion" type="Node2D" node_paths=PackedStringArray("DesktopWindow", "WindowDragger", "View", "Behavior", "Schedule", "PettingDetector", "Menu", "Options", "TrayIcon")]
+[node name="Companion" type="Node2D" unique_id=1211527460 node_paths=PackedStringArray("DesktopWindow", "WindowDragger", "View", "Behavior", "Schedule", "PettingDetector", "Menu", "Options", "TrayIcon")]
 script = ExtResource("1_companion")
 DesktopWindow = NodePath("DesktopWindow")
 WindowDragger = NodePath("WindowDragger")
@@ -26,42 +26,36 @@ Menu = NodePath("Menu")
 Options = NodePath("Options")
 TrayIcon = NodePath("TrayIcon")
 
-[node name="DesktopWindow" type="Node" parent="."]
+[node name="DesktopWindow" type="Node" parent="." unique_id=2034854774]
 script = ExtResource("3_window")
 
-[node name="WindowDragger" type="Node" parent="."]
+[node name="WindowDragger" type="Node" parent="." unique_id=1168150656]
 script = ExtResource("4_dragger")
 
-[node name="PettingDetector" type="Node" parent="." node_paths=PackedStringArray("View")]
+[node name="PettingDetector" type="Node" parent="." unique_id=1604967383 node_paths=PackedStringArray("View")]
 script = ExtResource("5_petting")
 View = NodePath("../View")
 
-[node name="View" type="Node2D" parent="." node_paths=PackedStringArray("Body", "Pupils")]
+[node name="View" type="Node2D" parent="." unique_id=912122454]
 script = ExtResource("6_view")
-Body = NodePath("Body")
-Pupils = NodePath("Pupils")
 
-[node name="Body" type="AnimatedSprite2D" parent="View"]
+[node name="SpeechBubble" parent="." unique_id=421287554 instance=ExtResource("8_bubble")]
 
-[node name="Pupils" type="AnimatedSprite2D" parent="View"]
-
-[node name="SpeechBubble" parent="." instance=ExtResource("8_bubble")]
-
-[node name="Schedule" type="Node" parent="."]
+[node name="Schedule" type="Node" parent="." unique_id=339460944]
 script = ExtResource("12_schedule")
 
-[node name="Behavior" type="Node" parent="." node_paths=PackedStringArray("View", "SpeechBubble", "DesktopWindow", "Schedule")]
+[node name="Behavior" type="Node" parent="." unique_id=67602750 node_paths=PackedStringArray("View", "SpeechBubble", "DesktopWindow", "Schedule")]
 script = ExtResource("7_behavior")
 View = NodePath("../View")
 SpeechBubble = NodePath("../SpeechBubble")
 DesktopWindow = NodePath("../DesktopWindow")
 Schedule = NodePath("../Schedule")
 
-[node name="Menu" type="PopupMenu" parent="."]
+[node name="Menu" type="PopupMenu" parent="." unique_id=2091889807]
 script = ExtResource("9_menu")
 
-[node name="Options" parent="." instance=ExtResource("10_options")]
+[node name="Options" parent="." unique_id=933822320 instance=ExtResource("10_options")]
 
-[node name="TrayIcon" type="StatusIndicator" parent="."]
+[node name="TrayIcon" type="StatusIndicator" parent="." unique_id=1963002510]
 tooltip = "Show companion"
 icon = ExtResource("11_tray")

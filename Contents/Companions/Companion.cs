@@ -1,3 +1,5 @@
+using System.Linq;
+using CompanionApp.Common.Drawing;
 using CompanionApp.Common.Utilities;
 using CompanionApp.Contents.Companions.Behavior;
 using CompanionApp.Contents.Companions.Menus;
@@ -96,10 +98,23 @@ public partial class Companion : Node2D
 
 	private void ShowProfile()
 	{
-		View.SetArt(Profile);
+		View.SetArt(Profile.Art);
+		TellMissingAnimations();
+
 		DesktopWindow.SetNormalSize(Profile.GetSizeOnScreen());
 		Menu.ShowHobbies(Profile.Hobbies, _modes);
 		Options.ShowActivities(Profile.Hobbies, _modes);
+	}
+
+	/// <summary>Helps to find typing mistakes. A missing animation is allowed, so the app goes on.</summary>
+	private void TellMissingAnimations()
+	{
+		StringName[] missing = Profile.GetOptionalAnimations().Where(animation => !View.Has(animation)).ToArray();
+
+		if (missing.Length > 0)
+		{
+			GD.Print($"This character has no animation for: {string.Join(", ", missing.AsEnumerable())}. It keeps its current one instead.");
+		}
 	}
 
 	private void RestoreWindow()

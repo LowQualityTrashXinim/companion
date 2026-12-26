@@ -1,26 +1,10 @@
-[gd_resource type="Resource" script_class="CompanionProfile" format=3]
+[gd_resource type="Resource" script_class="CompanionProfile" format=3 uid="uid://chwckbx7jrcns"]
 
-[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionProfile.cs" id="1_profile"]
-[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionHobby.cs" id="2_hobby"]
-[ext_resource type="SpriteFrames" path="res://Assets/Animations/companion_frames.tres" id="3_frames"]
-[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionMode.cs" id="4_mode"]
-[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionComment.cs" id="5_comment"]
-
-[sub_resource type="Resource" id="mode_hobby"]
-script = ExtResource("4_mode")
-Name = "Hobby"
-EndsByItself = true
-CanStartByItself = true
-ShortestCommentMinutes = 5
-LongestCommentMinutes = 10
-
-[sub_resource type="Resource" id="mode_work"]
-script = ExtResource("4_mode")
-Name = "Work"
-EndsByItself = false
-CanStartByItself = false
-ShortestCommentMinutes = 10
-LongestCommentMinutes = 20
+[ext_resource type="Resource" uid="uid://ccbnybaem5hi0" path="res://Assets/Arts/TestGirl/test_girl_art.tres" id="1_knff2"]
+[ext_resource type="Script" uid="uid://elkxu4ed87fk" path="res://Contents/Companions/Profile/CompanionProfile.cs" id="1_profile"]
+[ext_resource type="Script" uid="uid://0201y0b60nn4" path="res://Contents/Companions/Profile/CompanionHobby.cs" id="2_hobby"]
+[ext_resource type="Script" uid="uid://bv2c1mg5bxm67" path="res://Contents/Companions/Profile/CompanionMode.cs" id="4_mode"]
+[ext_resource type="Script" uid="uid://l0mucrlqwa2x" path="res://Contents/Companions/Profile/CompanionComment.cs" id="5_comment"]
 
 [sub_resource type="Resource" id="reading_comment_1"]
 script = ExtResource("5_comment")
@@ -37,13 +21,11 @@ Line = "Just one more chapter. Probably."
 [sub_resource type="Resource" id="reading"]
 script = ExtResource("2_hobby")
 Name = "Reading"
-ModeName = "Hobby"
 Animation = &"hobby_reading"
-ShortestMinutes = 10
 LongestMinutes = 20
 StartLines = PackedStringArray("I left off at a good part.", "Time for a few pages.")
 ClickedLines = PackedStringArray("One more page...", "This chapter is getting good.")
-Comments = Array[ExtResource("5_comment")]([SubResource("reading_comment_1"), SubResource("reading_comment_2"), SubResource("reading_comment_3")])
+Comments = [SubResource("reading_comment_1"), SubResource("reading_comment_2"), SubResource("reading_comment_3")]
 
 [sub_resource type="Resource" id="gaming_comment_1"]
 script = ExtResource("5_comment")
@@ -65,13 +47,12 @@ Line = "This music is so catchy."
 [sub_resource type="Resource" id="gaming"]
 script = ExtResource("2_hobby")
 Name = "Gaming"
-ModeName = "Hobby"
 Animation = &"hobby_gaming"
 ShortestMinutes = 15
 LongestMinutes = 30
-StartLines = PackedStringArray("Let's play something!", "Ready when you are.")
+StartLines = PackedStringArray("Let\'s play something!", "Ready when you are.")
 ClickedLines = PackedStringArray("Almost had it!", "Give me a second, this is the hard part.")
-Comments = Array[ExtResource("5_comment")]([SubResource("gaming_comment_1"), SubResource("gaming_comment_2"), SubResource("gaming_comment_3"), SubResource("gaming_comment_4")])
+Comments = [SubResource("gaming_comment_1"), SubResource("gaming_comment_2"), SubResource("gaming_comment_3"), SubResource("gaming_comment_4")]
 
 [sub_resource type="Resource" id="art_comment_1"]
 script = ExtResource("5_comment")
@@ -90,11 +71,10 @@ script = ExtResource("2_hobby")
 Name = "Art"
 ModeName = "Work"
 Animation = &"hobby_drawing"
-ShortestMinutes = 10
 LongestMinutes = 12
-StartLines = PackedStringArray("A blank page. Nice.", "Let's draw something.")
-ClickedLines = PackedStringArray("It's a wave. Or a mountain.", "Not finished yet, but I like it.")
-Comments = Array[ExtResource("5_comment")]([SubResource("art_comment_1"), SubResource("art_comment_2"), SubResource("art_comment_3")])
+StartLines = PackedStringArray("A blank page. Nice.", "Let\'s draw something.")
+ClickedLines = PackedStringArray("It\'s a wave. Or a mountain.", "Not finished yet, but I like it.")
+Comments = [SubResource("art_comment_1"), SubResource("art_comment_2"), SubResource("art_comment_3")]
 
 [sub_resource type="Resource" id="programming_comment_1"]
 script = ExtResource("5_comment")
@@ -120,9 +100,9 @@ ModeName = "Work"
 Animation = &"work_programming"
 ShortestMinutes = 20
 LongestMinutes = 40
-StartLines = PackedStringArray("Laptop open. Let's get to it.", "Let's see what we can build today.")
+StartLines = PackedStringArray("Laptop open. Let\'s get to it.", "Let\'s see what we can build today.")
 ClickedLines = PackedStringArray("It works on my laptop.", "Just fixing one small thing.")
-Comments = Array[ExtResource("5_comment")]([SubResource("programming_comment_1"), SubResource("programming_comment_2"), SubResource("programming_comment_3"), SubResource("programming_comment_4")])
+Comments = [SubResource("programming_comment_1"), SubResource("programming_comment_2"), SubResource("programming_comment_3"), SubResource("programming_comment_4")]
 
 [sub_resource type="Resource" id="paperwork_comment_1"]
 script = ExtResource("5_comment")
@@ -143,21 +123,31 @@ ModeName = "Work"
 Animation = &"work_paperwork"
 ShortestMinutes = 20
 LongestMinutes = 40
-StartLines = PackedStringArray("That's a lot of paper. Let's start at the top.", "Pen's ready.")
+StartLines = PackedStringArray("That\'s a lot of paper. Let\'s start at the top.", "Pen\'s ready.")
 ClickedLines = PackedStringArray("Page two of... many.", "Almost through this one.")
-Comments = Array[ExtResource("5_comment")]([SubResource("paperwork_comment_1"), SubResource("paperwork_comment_2"), SubResource("paperwork_comment_3")])
+Comments = [SubResource("paperwork_comment_1"), SubResource("paperwork_comment_2"), SubResource("paperwork_comment_3")]
+
+[sub_resource type="Resource" id="mode_hobby"]
+script = ExtResource("4_mode")
+Name = "Hobby"
+
+[sub_resource type="Resource" id="mode_work"]
+script = ExtResource("4_mode")
+Name = "Work"
+EndsByItself = false
+CanStartByItself = false
+ShortestCommentMinutes = 10
+LongestCommentMinutes = 20
 
 [resource]
 script = ExtResource("1_profile")
-Frames = ExtResource("3_frames")
-HeightOnScreen = 320
-HeadArea = Rect2(50, 0, 220, 125)
-Modes = Array[ExtResource("4_mode")]([SubResource("mode_hobby"), SubResource("mode_work")])
-Hobbies = Array[ExtResource("2_hobby")]([SubResource("reading"), SubResource("gaming"), SubResource("art"), SubResource("programming"), SubResource("paperwork")])
-IdleStartLines = PackedStringArray("A little break is fine too.", "I'll just stand here for a while.")
-ClickedLines = PackedStringArray("Hm? I'm here.", "Hello!", "Yes?")
-PettedLines = PackedStringArray("That's nice.", "Careful with the leaf!", "Hehe.")
-DraggedLines = PackedStringArray("Whoa, where are we going?", "I can see everything from up here!", "Mind the leaf, please.")
+Art = ExtResource("1_knff2")
+Modes = [SubResource("mode_hobby"), SubResource("mode_work")]
+Hobbies = [SubResource("reading"), SubResource("gaming"), SubResource("art"), SubResource("programming"), SubResource("paperwork")]
+IdleStartLines = PackedStringArray("A little break is fine too.", "I\'ll just stand here for a while.")
+ClickedLines = PackedStringArray("Hm? I\'m here.", "Hello!", "Yes?")
+PettedLines = PackedStringArray("That\'s nice.", "A little to the left.", "Hehe.")
+DraggedLines = PackedStringArray("Whoa, where are we going?", "I can see everything from up here!", "Careful, I am not very aerodynamic.")
 AlmostDoneLines = PackedStringArray("I will be done with my work too in a few seconds.", "Nice! Let me just finish this last bit.")
 DoneLines = PackedStringArray("And done. Good work today.", "Finished! That went well with the two of us.")
-LongIdleLines = PackedStringArray("I think I'll pick something to do soon.", "It's quiet today.")
+LongIdleLines = PackedStringArray("I think I\'ll pick something to do soon.", "It\'s quiet today.")

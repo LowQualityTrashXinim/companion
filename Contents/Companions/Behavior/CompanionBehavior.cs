@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CompanionApp.Common.Drawing;
 using CompanionApp.Common.Utilities;
 using CompanionApp.Contents.Companions.Profile;
 using Godot;
@@ -129,7 +130,7 @@ public partial class CompanionBehavior : Node
 	public void ReactToClick()
 	{
 		Schedule.RestartIdleTime();
-		Say(CurrentHobby is { ClickedLines.Length: > 0 } hobby ? hobby.ClickedLines : _profile.ClickedLines);
+		Answer(CurrentHobby is { ClickedLines.Length: > 0 } hobby ? hobby.ClickedLines : _profile.ClickedLines);
 	}
 
 	public void ReactToPettingStart()
@@ -138,7 +139,7 @@ public partial class CompanionBehavior : Node
 		View.IsSwaying = true;
 
 		UpdateAnimation();
-		Say(_profile.PettedLines);
+		Answer(_profile.PettedLines);
 	}
 
 	public void ReactToPettingEnd()
@@ -228,6 +229,19 @@ public partial class CompanionBehavior : Node
 		}
 	}
 
+	/// <summary>Says something back to the user. This never interrupts a hobby.</summary>
+	private void Answer(IReadOnlyCollection<string> lines)
+	{
+		if (CurrentHobby == null)
+		{
+			Say(lines);
+		}
+		else
+		{
+			SayWhileBusy(lines);
+		}
+	}
+
 	/// <summary>Says something without stopping what it is doing.</summary>
 	private void SayWhileBusy(IReadOnlyCollection<string> lines)
 	{
@@ -256,29 +270,31 @@ public partial class CompanionBehavior : Node
 		View.Play(ChooseAnimation());
 	}
 
-	/// <summary>Chooses the most important animation of this moment. Animations without a name are skipped.</summary>
+	/// <summary>
+	/// Chooses the most important animation of this moment. If the character does not have it,
+	/// it keeps the animation of its hobby or of being idle.
+	/// Petting does not interrupt a hobby: only the head reacts, and the companion goes on with what it is doing.
+	/// </summary>
 	private StringName ChooseAnimation()
 	{
-		if (_isDragged && !_profile.DraggedAnimation.IsEmpty)
+		StringName current = CurrentHobby?.Animation ?? _profile.IdleAnimation;
+
+		if (_isDragged)
 		{
-			return _profile.DraggedAnimation;
+			return ChooseFirst([_profile.DraggedAnimation], current);
 		}
 
-		if (_isPetted && !_profile.PettedAnimation.IsEmpty)
+		if (_isPetted)
 		{
-			return _profile.PettedAnimation;
+			return CurrentHobby == null ? ChooseFirst([_profile.PettedAnimation, _profile.TalkAnimation], current) : current;
 		}
 
-		if (_isPetted && !_profile.TalkAnimation.IsEmpty)
-		{
-			return _profile.TalkAnimation;
-		}
+		return SpeechBubble.Visible ? ChooseFirst([_speechAnimation], current) : current;
+	}
 
-		if (SpeechBubble.Visible && !_speechAnimation.IsEmpty)
-		{
-			return _speechAnimation;
-		}
-
-		return CurrentHobby?.Animation ?? _profile.IdleAnimation;
+	/// <summary>Returns the first animation that this character has, or else the fallback.</summary>
+	private StringName ChooseFirst(IEnumerable<StringName> animations, StringName fallback)
+	{
+		return animations.FirstOrDefault(View.Has) ?? fallback;
 	}
 }

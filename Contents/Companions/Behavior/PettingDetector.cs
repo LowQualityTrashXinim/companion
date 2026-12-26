@@ -1,4 +1,5 @@
 using System;
+using CompanionApp.Common.Drawing;
 using CompanionApp.Common.Utilities;
 using Godot;
 

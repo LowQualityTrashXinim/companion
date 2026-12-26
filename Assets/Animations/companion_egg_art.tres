@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpriteSheetArt" format=3 uid="uid://ccwp7sya0bpns"]
+
+[ext_resource type="Script" path="res://Common/Drawing/SpriteSheetArt.cs" id="1_art"]
+[ext_resource type="SpriteFrames" path="res://Assets/Animations/companion_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_art")
+Frames = ExtResource("2_frames")
+HeadArea = Rect2(50, 0, 220, 125)

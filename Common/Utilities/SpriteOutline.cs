@@ -36,6 +36,16 @@ public static class SpriteOutline
 		return edgePoints.Count == 0 ? [] : Geometry2D.ConvexHull(edgePoints.ToArray());
 	}
 
+	/// <summary>Returns the outline of one picture.</summary>
+	/// <returns>The corner points, counted from the picture's top left corner, or an empty list if it is empty.</returns>
+	public static Vector2[] Trace(Texture2D texture)
+	{
+		var edgePoints = new List<Vector2>();
+		AddEdgePoints(edgePoints, texture, (Vector2I)texture.GetSize());
+
+		return edgePoints.Count == 0 ? [] : Geometry2D.ConvexHull(edgePoints.ToArray());
+	}
+
 	/// <summary>Moves an outline outwards, to leave some space around the art.</summary>
 	public static Vector2[] Grow(Vector2[] outline, float distance)
 	{

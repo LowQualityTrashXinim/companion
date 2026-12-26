@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c3qtscbqsrhus"]
+
+[ext_resource type="Script" path="res://Common/Drawing/Puppet.cs" id="puppet"]
+[ext_resource type="Script" path="res://Common/Drawing/PuppetPart.cs" id="part"]
+[ext_resource type="Texture2D" path="res://Assets/Arts/GodotIcon/godot_icon.svg" id="icon"]
+
+[node name="GodotIcon" type="Node2D" node_paths=PackedStringArray("Torso", "Head")]
+script = ExtResource("puppet")
+Torso = NodePath("Torso")
+Head = NodePath("Torso/icon")
+HeadCenter = Vector2(0, -256)
+HeadSize = Vector2(256, 256)
+HeadTilt = 2.5
+PettedHeadTilt = 7.0
+
+[node name="Torso" type="Node2D" parent="."]
+position = Vector2(330, 604)
+
+[node name="icon" type="MeshInstance2D" parent="Torso"]
+texture = ExtResource("icon")
+script = ExtResource("part")
+PictureOffset = Vector2(-272, -528)
+Depth = 20.0
