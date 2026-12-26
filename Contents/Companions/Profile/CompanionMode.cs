@@ -1,6 +1,6 @@
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Profile;
 
 /// <summary>
 /// A set of rules for how the companion behaves during an activity, such as "Hobby" or "Work".

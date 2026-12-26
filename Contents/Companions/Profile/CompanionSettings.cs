@@ -1,8 +1,9 @@
 using CompanionApp.Common.Utilities;
+using CompanionApp.Contents.Companions.Behavior;
 using Godot;
 using Godot.Collections;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Profile;
 
 /// <summary>
 /// What the companion remembers between restarts. Every change is saved right away.

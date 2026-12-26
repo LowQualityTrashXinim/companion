@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CompanionApp.Common.Utilities;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
 namespace CompanionApp.Contents.Companions;

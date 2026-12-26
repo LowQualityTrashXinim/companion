@@ -1,7 +1,8 @@
 using System;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Behavior;
 
 /// <summary>
 /// Keeps track of time for the companion. It only says when something is due.

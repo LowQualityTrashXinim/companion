@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CompanionApp.Contents.Companions.Behavior;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Menus;
 
 /// <summary>The small menu that opens when the companion is right-clicked.</summary>
 public partial class CompanionMenu : PopupMenu

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Profile;
 
 /// <summary>
 /// Everything that makes this companion who it is: its art, hobbies and lines.

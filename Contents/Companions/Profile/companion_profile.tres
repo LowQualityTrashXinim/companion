@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="CompanionProfile" format=3]
 
-[ext_resource type="Script" path="res://Contents/Companions/CompanionProfile.cs" id="1_profile"]
-[ext_resource type="Script" path="res://Contents/Companions/CompanionHobby.cs" id="2_hobby"]
+[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionProfile.cs" id="1_profile"]
+[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionHobby.cs" id="2_hobby"]
 [ext_resource type="SpriteFrames" path="res://Assets/Animations/companion_frames.tres" id="3_frames"]
-[ext_resource type="Script" path="res://Contents/Companions/CompanionMode.cs" id="4_mode"]
-[ext_resource type="Script" path="res://Contents/Companions/CompanionComment.cs" id="5_comment"]
+[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionMode.cs" id="4_mode"]
+[ext_resource type="Script" path="res://Contents/Companions/Profile/CompanionComment.cs" id="5_comment"]
 
 [sub_resource type="Resource" id="mode_hobby"]
 script = ExtResource("4_mode")

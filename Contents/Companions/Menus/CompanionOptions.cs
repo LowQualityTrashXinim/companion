@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using CompanionApp.Common.Utilities;
+using CompanionApp.Contents.Companions.Behavior;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Menus;
 
 /// <summary>
 /// The larger pop-up with all options, opened from the small menu.

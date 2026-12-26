@@ -1,4 +1,7 @@
 using CompanionApp.Common.Utilities;
+using CompanionApp.Contents.Companions.Behavior;
+using CompanionApp.Contents.Companions.Menus;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
 namespace CompanionApp.Contents.Companions;

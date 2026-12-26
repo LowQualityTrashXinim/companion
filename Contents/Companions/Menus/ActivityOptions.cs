@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using CompanionApp.Common.Utilities;
+using CompanionApp.Contents.Companions.Behavior;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Menus;
 
 /// <summary>The options tab where the user chooses the mode and the duration of every hobby.</summary>
 public partial class ActivityOptions : Control

@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Contents/Companions/CompanionOptions.cs" id="1_options"]
-[ext_resource type="Script" path="res://Contents/Companions/ActivityOptions.cs" id="2_activities"]
-[ext_resource type="Script" path="res://Contents/Companions/ModeOptions.cs" id="3_modes"]
+[ext_resource type="Script" path="res://Contents/Companions/Menus/CompanionOptions.cs" id="1_options"]
+[ext_resource type="Script" path="res://Contents/Companions/Menus/ActivityOptions.cs" id="2_activities"]
+[ext_resource type="Script" path="res://Contents/Companions/Menus/ModeOptions.cs" id="3_modes"]
 
 [node name="CompanionOptions" type="Window" node_paths=PackedStringArray("SizeChoice", "FloatAboveSwitch", "LongIdleMinutesInput", "HobbyStartMinutesInput", "ChooseButton", "FinishDelaySwitch", "ShortestFinishInput", "LongestFinishInput", "StartingCornerButton", "ActivityTab", "ModeTab", "DoneButton")]
 title = "Companion options"

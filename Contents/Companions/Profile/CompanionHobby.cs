@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Profile;
 
 /// <summary>
 /// One thing the companion can do, for fun or as work. Add new ones to the companion profile

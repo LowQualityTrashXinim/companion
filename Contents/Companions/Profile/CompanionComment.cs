@@ -1,6 +1,6 @@
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Profile;
 
 /// <summary>Something the companion can say while it is busy.</summary>
 [GlobalClass]

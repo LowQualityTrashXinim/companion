@@ -1,6 +1,6 @@
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Behavior;
 
 /// <summary>How many seconds the companion needs to finish its work after the user is done.</summary>
 public sealed record FinishDelay(bool IsOn, int ShortestSeconds, int LongestSeconds)

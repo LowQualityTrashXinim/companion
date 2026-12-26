@@ -2,7 +2,7 @@ using System;
 using CompanionApp.Common.Utilities;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Behavior;
 
 /// <summary>
 /// Notices when the user holds the left mouse button on the companion's head.

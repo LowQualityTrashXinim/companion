@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 using Godot.Collections;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Behavior;
 
 /// <summary>
 /// Knows every mode and which hobby belongs to which one.

@@ -1,8 +1,10 @@
 using System.Linq;
 using CompanionApp.Common.Utilities;
+using CompanionApp.Contents.Companions.Behavior;
+using CompanionApp.Contents.Companions.Profile;
 using Godot;
 
-namespace CompanionApp.Contents.Companions;
+namespace CompanionApp.Contents.Companions.Menus;
 
 /// <summary>The options tab where the user changes modes and makes new ones.</summary>
 public partial class ModeOptions : Control
