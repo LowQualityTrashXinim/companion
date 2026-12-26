@@ -6,3 +6,9 @@
 .vs/
 bin/
 obj/
+
+# Files saved by the Claude app
+Claude outputs/
+
+# Backups Godot makes when it updates the project
+*.csproj.old
